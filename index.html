@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumpleaños</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #c21095, #ee9ca7);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #521ccf;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      margin-bottom: 30px;
+    }
+
+    .gift {
+      width: 150px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .gift:hover {
+      transform: scale(1.1);
+    }
+
+    .shake {
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      50% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .carta {
+      display: none;
+      max-width: 500px;
+      margin-top: 20px;
+      padding: 20px;
+      background: rgb(255, 255, 255);
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      animation: fadeIn 1s forwards;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 15px;
+      text-decoration: none;
+      padding: 10px 20px;
+      background: #ff4e50;
+      color: white;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      background: #fc913a;
+    }
+
+    .secreto {
+      margin-top: 20px;
+      cursor: pointer;
+      font-size: 2rem;
+    }
+
+    .mensaje-secreto {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      background: #ffe0f7;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      animation: fadeIn 1s forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 Feliz Cumpleaños 🎉</h1>
+  
+  <!-- Imagen del regalo -->
+  <img src="gift.png" alt="Regalo" class="gift" id="gift">
+
+  <!-- Carta oculta -->
+  <div class="carta" id="carta">
+    <h2>Para mi amor 💖</h2>
+    <p>
+      Hoy celebro lo increíble que eres y lo afortunado que me siento de tenerte en mi vida.  
+      Aunque la distancia nos separe, mi corazón está contigo en cada momento, 
+      como siempre te he dicho lo eres todo para mi, mi vida, mi amor,mi luna, mi cariño,todo... 
+      Te amo más de lo que las palabras pueden decir.  
+      ¡Feliz cumpleaños, mi vida! 🎂💕
+    </p>
+
+    <!-- Link a una canción de Spotify -->
+    <a href="https://open.spotify.com/intl-es/track/7Ji2e01og2QOFBd8mnVF8L?si=f04315cfa249439c" target="_blank">🎶 Nuestra canción</a>
+
+    <!-- Botón secreto -->
+    <div class="secreto" id="secreto">❤️</div>
+
+    <!-- Mensaje secreto -->
+    <div class="mensaje-secreto" id="mensajeSecreto">
+      <p>Este es mi secreto para ti:  
+      A pesar de la distancia, cada día estás presente en mi corazón y cada dia es mas Feliz
+      si es junto a ti, ya los te amos se quedan cortos con lo que realmente siento por ti amor,
+      estoy ttan agradecido por todo lo que me has dado, de verdad gracias por todo y a la vez
+      perdon por todo mi vida  
+      Pronto estaremos juntos 💕✨</p>
+    </div>
+  </div>
+
+  <script>
+    const gift = document.getElementById('gift');
+    const carta = document.getElementById('carta');
+    const secreto = document.getElementById('secreto');
+    const mensajeSecreto = document.getElementById('mensajeSecreto');
+
+    gift.addEventListener('click', () => {
+      gift.classList.add('shake');
+      setTimeout(() => {
+        carta.style.display = 'block';
+        gift.classList.remove('shake');
+      }, 500);
+    });
+
+    secreto.addEventListener('click', () => {
+      mensajeSecreto.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
+
